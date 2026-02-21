@@ -6,6 +6,7 @@ package frc.robot;
 
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.ProfiledPIDController;
+import edu.wpi.first.math.filter.SlewRateLimiter;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
@@ -27,6 +28,14 @@ import frc.robot.subsystems.swervedrive.SwerveSubsystem;
 import frc.robot.subsystems.LimelightHandler;
 import java.io.File;
 import swervelib.SwerveInputStream;
+import com.pathplanner.lib.auto.AutoBuilder;
+import com.pathplanner.lib.auto.NamedCommands;
+import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
+import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
+import edu.wpi.first.wpilibj2.command.WaitCommand;
+import edu.wpi.first.wpilibj2.command.WaitUntilCommand;
+
+
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a "declarative" paradigm, very
@@ -36,44 +45,58 @@ import swervelib.SwerveInputStream;
 public class RobotContainer
 {
 
+  protected double i_scalar(double coordToReturn, double otherCoord) {
+    final double r = Math.sqrt(Math.pow(coordToReturn, 2) 
+                             + Math.pow(otherCoord, 2));
+    final double scale_factor = Math.pow(
+        MathUtil.clamp(r,0,1),
+        Constants.OperatorConstants.JOYSTICK_SENSITIVITY_FACTOR);
+    return (coordToReturn*scale_factor)/(r+Constants.OperatorConstants.EPISLON);
+  }
+
   // Replace with CommandPS4Controller or CommandJoystick if needed
   final         CommandXboxController driverXbox = new CommandXboxController(0);
   // The robot's subsystems and commands are defined here...
-  // private final SwerveSubsystem       drivebase  = new SwerveSubsystem(new File(Filesystem.getDeployDirectory(),
-  //                                                                               "swerve/neo"));
+  public final SwerveSubsystem       drivebase  = new SwerveSubsystem(new File(Filesystem.getDeployDirectory(),
+                                                                                "swerve/Dutchman"));
+                                                                      "swerve/neo"));
   private final LimelightHandler LLHandler = new LimelightHandler();
 
   // Establish a Sendable Chooser that will be able to be sent to the SmartDashboard, allowing selection of desired auto
-  private final SendableChooser<Command> autoChooser = new SendableChooser<>();
-
+  //private final SendableChooser<Command> autoChooser = new SendableChooser<>();
+  private final SendableChooser<Command> autoChooser;
   /**
    * Converts driver input into a field-relative ChassisSpeeds that is controlled by angular velocity.
    */
-  // SwerveInputStream driveAngularVelocity = SwerveInputStream.of(drivebase.getSwerveDrive(),
-  //                                                               () -> driverXbox.getLeftY() * -1,
-  //                                                               () -> driverXbox.getLeftX() * -1)
-  //                                                           .withControllerRotationAxis(driverXbox::getRightX)
-  //                                                           .deadband(OperatorConstants.DEADBAND)
-  //                                                           .scaleTranslation(0.8)
-  //                                                           .allianceRelativeControl(true);
+  SwerveInputStream driveAngularVelocity = SwerveInputStream.of(drivebase.getSwerveDrive(),
+                                                                () -> i_scalar(driverXbox.getLeftY(), driverXbox.getLeftX()) * -1,
+                                                                () -> i_scalar(driverXbox.getLeftX(), driverXbox.getLeftY()) * -1)
+                                                            .withControllerRotationAxis(()->Math.pow(driverXbox.getRightX(),3)*-1)
+                                                            .deadband(OperatorConstants.DEADBAND)
+                                                            .scaleTranslation(0.9)
+                                                            .allianceRelativeControl(true);
 
   /**
    * The container for the robot. Contains subsystems, OI devices, and commands.
    */
+  public Command Center_wheels = drivebase.centerModulesCommand().withTimeout(0.5);
+
   public RobotContainer()
   {
     // Configure the trigger bindings
     configureBindings();
     DriverStation.silenceJoystickConnectionWarning(true);
-
+    NamedCommands.registerCommand("center", Center_wheels);
     //Set the default auto (do nothing) 
-    autoChooser.setDefaultOption("Do Nothing", Commands.none());
+    //autoChooser.setDefaultOption("Do Nothing", Commands.none());
+    autoChooser = AutoBuilder.buildAutoChooser();
 
     //Add a simple auto option to have the robot drive forward for 1 second then stop
     // autoChooser.addOption("Drive Forward", drivebase.driveForward().withTimeout(1));
     
     //Put the autoChooser on the SmartDashboard
     SmartDashboard.putData("Auto Chooser", autoChooser);
+   
   }
 
   /**
@@ -95,8 +118,24 @@ public class RobotContainer
     //     () -> MathUtil.applyDeadband(driverXbox.getLeftX(), .1),
     //     () -> driverXbox.getRightX(),
     //     () -> driverXbox.getRightY());
-    // Command driveFieldOrientedAnglularVelocity = drivebase.driveFieldOriented(driveAngularVelocity);
-    // drivebase.setDefaultCommand(driveFieldOrientedAnglularVelocity);
+
+    Command driveFieldOrientedAnglularVelocity = drivebase.driveFieldOriented(driveAngularVelocity);
+    drivebase.setDefaultCommand(driveFieldOrientedAnglularVelocity);
+
+    driverXbox.a().onTrue(Center_wheels);
+    driverXbox.start().onTrue(new InstantCommand(()-> {
+      drivebase.zeroGyro();
+    }));
+
+    // driverXbox.rightTrigger().onTrue(new InstantCommand(()->{
+    //     drivebase.setMaxSpeed(OperatorConstants.SlowDriveFactor);
+    //     System.out.println("ran ts");
+    // })).onFalse(new InstantCommand(()->{
+    //   System.out.println("ran ts");
+    //   drivebase.setMaxSpeed(OperatorConstants.SlowDriveFactor*10);
+    //   drivebase.setMaxSpeed(1);
+    // }
+    // ));
     
     // Command driveFieldOrientedDirectAngle = drivebase.driveCommand(
     //     () -> MathUtil.applyDeadband(driverXbox.getLeftY(), OperatorConstants.LEFT_Y_DEADBAND),
@@ -107,9 +146,8 @@ public class RobotContainer
     // drivebase.setDefaultCommand(driveFieldOrientedDirectAngle);
 
       // driverXbox.a().onTrue(new InstantCommand(() -> {System.out.println("AHHHHH");}));
-      driverXbox.a().onTrue(LLHandler.printAngles());
+      driverXbox.y().onTrue(LLHandler.printAngles());
   }
-
   /**
    * Use this to pass the autonomous command to the main {@link Robot} class.
    *
