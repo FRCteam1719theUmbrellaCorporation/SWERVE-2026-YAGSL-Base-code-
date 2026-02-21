@@ -44,16 +44,17 @@ public class AlignToReefTagRelative extends Command {
 
     yController.setSetpoint(isRightScore ? LimelightConstants.Y_SETPOINT_REEF_ALIGNMENT : -LimelightConstants.Y_SETPOINT_REEF_ALIGNMENT);
     yController.setTolerance(LimelightConstants.Y_TOLERANCE_REEF_ALIGNMENT);
+    tagID = LimelightHelpers.getFiducialID(LimelightConstants.LIMELIGHT_NAME);
+    System.out.println(tagID);
 
-    tagID = LimelightHelpers.getFiducialID("");
   }
 
   @Override
   public void execute() {
-    if (LimelightHelpers.getTV("") && LimelightHelpers.getFiducialID("") == tagID) {
+    if (LimelightHelpers.getTV(LimelightConstants.LIMELIGHT_NAME) && LimelightHelpers.getFiducialID(LimelightConstants.LIMELIGHT_NAME) == tagID) {
       this.dontSeeTagTimer.reset();
 
-      double[] postions = LimelightHelpers.getBotPose_TargetSpace("");
+      double[] postions = LimelightHelpers.getBotPose_TargetSpace(LimelightConstants.LIMELIGHT_NAME);
       SmartDashboard.putNumber("x", postions[2]);
 
       double xSpeed = xController.calculate(postions[2]);
