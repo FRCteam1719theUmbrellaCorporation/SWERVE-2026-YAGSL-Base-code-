@@ -31,7 +31,7 @@ public class AbsoluteDriveAdv extends Command
 
   /**
    * Used to drive a swerve robot in full field-centric mode.  vX and vY supply translation inputs, where x is
-   * torwards/away from alliance wall and y is left/right. Heading Adjust changes the current heading after being
+   * towards/away from alliance wall and y is left/right. Heading Adjust changes the current heading after being
    * multipied by a constant. The look booleans are shortcuts to get the robot to face a certian direction. Based off of
    * ideas in https://www.chiefdelphi.com/t/experiments-with-a-swerve-steering-knob/446172
    *

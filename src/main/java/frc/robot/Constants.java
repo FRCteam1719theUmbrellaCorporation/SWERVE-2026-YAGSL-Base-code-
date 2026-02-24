@@ -19,7 +19,6 @@ import swervelib.math.Matter;
  */
 public final class Constants
 {
-
   public static final double ROBOT_MASS = (148 - 20.3) * 0.453592; // 32lbs * kg per pound
   public static final Matter CHASSIS    = new Matter(new Translation3d(0, 0, Units.inchesToMeters(8)), ROBOT_MASS);
   public static final double LOOP_TIME  = 0.13; //s, 20ms + 110ms sprk max velocity lag
@@ -36,7 +35,7 @@ public final class Constants
 
   public static final class DrivebaseConstants
   {
-
+    public static final int IMU_CAN_ID = 2;
     // Hold time on motor brakes when disabled
     public static final double WHEEL_LOCK_TIME = 10; // seconds
   }
@@ -51,7 +50,7 @@ public final class Constants
     public static final double TURN_CONSTANT    = 6;
 
     public static final double JOYSTICK_SENSITIVITY_FACTOR = 3.f;
-    public static final double EPISLON = 1.e-16;
+    public static final double EPSILON = 1.e-16;
 
     public static final double SlowDriveFactor = 0.25f; 
   }
@@ -61,6 +60,7 @@ public final class Constants
     public static final Double MAX_TAG_DIST = 10.0;
     public static final TeamColor TEAM = TeamColor.RED;
     public static final boolean USE_MEGATAG2 = true;
+    public static final String FMAP_PATH = "maps/hallway.fmap";
 
     public static enum TeamColor {
       RED,

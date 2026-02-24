@@ -27,7 +27,22 @@
   ],
   "java.test.defaultConfig": "WPIlibUnitTests",
   "cSpell.words": [
+    "calculatedposes",
     "DEADBAND",
-    "fiducials"
-  ]
+    "drivebase",
+    "feedforward",
+    "feedforwards",
+    "fiducials",
+    "FMAP",
+    "holonomic",
+    "pathfinding",
+    "robop",
+    "swervedrive",
+    "tagxyr",
+    "targetp",
+    "wpilibj"
+  ],
+  "files.associations": {
+    "*.fmap": "json"
+  }
 }

@@ -51,15 +51,16 @@ public class RobotContainer
     final double scale_factor = Math.pow(
         MathUtil.clamp(r,0,1),
         Constants.OperatorConstants.JOYSTICK_SENSITIVITY_FACTOR);
-    return (coordToReturn*scale_factor)/(r+Constants.OperatorConstants.EPISLON);
+    return (coordToReturn*scale_factor)/(r+Constants.OperatorConstants.EPSILON);
   }
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
   final         CommandXboxController driverXbox = new CommandXboxController(0);
+  private final LimelightHandler LLHandler = new LimelightHandler();
   // The robot's subsystems and commands are defined here...
   public final SwerveSubsystem       drivebase  = new SwerveSubsystem(new File(Filesystem.getDeployDirectory(),
-                                                                                "swerve/Dutchman"));
-  private final LimelightHandler LLHandler = new LimelightHandler();
+                                                                                "swerve/Dutchman"),
+                                                                      LLHandler);
 
   // Establish a Sendable Chooser that will be able to be sent to the SmartDashboard, allowing selection of desired auto
   //private final SendableChooser<Command> autoChooser = new SendableChooser<>();
@@ -118,8 +119,8 @@ public class RobotContainer
     //     () -> driverXbox.getRightX(),
     //     () -> driverXbox.getRightY());
 
-    Command driveFieldOrientedAnglularVelocity = drivebase.driveFieldOriented(driveAngularVelocity);
-    drivebase.setDefaultCommand(driveFieldOrientedAnglularVelocity);
+    Command driveFieldOrientedAngularVelocity = drivebase.driveFieldOriented(driveAngularVelocity);
+    drivebase.setDefaultCommand(driveFieldOrientedAngularVelocity);
 
     driverXbox.a().onTrue(Center_wheels);
     driverXbox.start().onTrue(new InstantCommand(()-> {

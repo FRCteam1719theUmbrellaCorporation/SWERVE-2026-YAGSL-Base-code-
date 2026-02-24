@@ -6,7 +6,7 @@ package frc.robot.subsystems.swervedrive;
 
 import static edu.wpi.first.units.Units.Meter;
 
-
+import com.ctre.phoenix6.hardware.Pigeon2;
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.commands.PathPlannerAuto;
 import com.pathplanner.lib.commands.PathfindingCommand;
@@ -42,10 +42,14 @@ import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Config;
 import frc.robot.Constants;
+import frc.robot.LimelightHelpers;
 // import frc.robot.LimelightHelpers;
 import frc.robot.Robot;
 import frc.robot.RobotContainer;
+import frc.robot.Constants.DrivebaseConstants;
+import frc.robot.Constants.LimelightConstants;
 // import frc.robot.subsystems.LimeLightExtra;
+import frc.robot.subsystems.LimelightHandler;
 
 //import frc.robot.subsystems.swervedrive.Vision.Cameras;
 import java.io.File;
@@ -72,7 +76,7 @@ import swervelib.telemetry.SwerveDriveTelemetry.TelemetryVerbosity;
 public class SwerveSubsystem extends SubsystemBase
 {
 
-      // private final Pigeon2 m_gyro = new Pigeon2(2);
+  private final Pigeon2 gyro = new Pigeon2(DrivebaseConstants.IMU_CAN_ID);
 
 
   /**
@@ -92,15 +96,16 @@ public class SwerveSubsystem extends SubsystemBase
    * PhotonVision class to keep an accurate odometry.
    */
 //  private       Vision              vision;
+  public final LimelightHandler LLHandler;
 
   /**
    * Initialize {@link SwerveDrive} with the directory provided.
    *
    * @param directory Directory of swerve drive config files.
    */
-  public SwerveSubsystem(File directory)
+  public SwerveSubsystem(File directory, LimelightHandler LLHandler)
   {
-
+    this.LLHandler = LLHandler;
     // Configure the Telemetry before creating the SwerveDrive to avoid unnecessary objects being created.
     SwerveDriveTelemetry.verbosity = TelemetryVerbosity.HIGH;
     try
@@ -138,8 +143,9 @@ public class SwerveSubsystem extends SubsystemBase
    * @param driveCfg      SwerveDriveConfiguration for the swerve.
    * @param controllerCfg Swerve Controller.
    */
-  public SwerveSubsystem(SwerveDriveConfiguration driveCfg, SwerveControllerConfiguration controllerCfg)
+  public SwerveSubsystem(SwerveDriveConfiguration driveCfg, SwerveControllerConfiguration controllerCfg, LimelightHandler LLHandler)
   {
+    this.LLHandler = LLHandler;
     swerveDrive = new SwerveDrive(driveCfg,
                                   controllerCfg,
                                   Constants.MAX_SPEED,  
@@ -159,9 +165,17 @@ public class SwerveSubsystem extends SubsystemBase
 //    vision = new Vision(swerveDrive::getPose, swerveDrive.field);
 //  }
 
+  private void doABunchOfStuff( ) {
+    Pose2d pose = this.LLHandler.getBotPose();
+    if (pose.getX() == 0 && pose.getY() == 0) return;
+    LimelightHelpers.SetRobotOrientation(LimelightConstants.LIMELIGHT_NAME, swerveDrive.getYaw().getDegrees(), 0, 0, 0, 0, 0);
+    swerveDrive.addVisionMeasurement(pose, Timer.getFPGATimestamp());
+  }
+
   @Override
   public void periodic()
   {
+    this.doABunchOfStuff();
     // When vision is enabled we must manually update odometry in SwerveDrive
     swerveDrive.updateOdometry(); // TODO: UNCOMMENT AFTER TESTING. MUST BE UPDATED FOR POSE ESTIMATION
     // try {
@@ -480,9 +494,9 @@ public class SwerveSubsystem extends SubsystemBase
    * the wheel velocities.  Also has field- and robot-relative modes, which affect how the translation vector is used.
    *
    * @param translation   {@link Translation2d} that is the commanded linear velocity of the robot, in meters per
-   *                      second. In robot-relative mode, positive x is torwards the bow (front) and positive y is
-   *                      torwards port (left).  In field-relative mode, positive x is away from the alliance wall
-   *                      (field North) and positive y is torwards the left wall when looking through the driver station
+   *                      second. In robot-relative mode, positive x is towards the bow (front) and positive y is
+   *                      towards port (left).  In field-relative mode, positive x is away from the alliance wall
+   *                      (field North) and positive y is towards the left wall when looking through the driver station
    *                      glass (field West).
    * @param rotation      Robot angular rate, in radians per second. CCW positive.  Unaffected by field/robot
    *                      relativity.
@@ -512,18 +526,6 @@ public class SwerveSubsystem extends SubsystemBase
       swerveDrive.driveFieldOriented(velocity.get());
     });
   }
-
-  // /**
-  //  * Drive the robot given a chassis field oriented velocity.
-  //  *
-  //  * @param velocity Velocity according to the field.
-  //  */
-  // public Command driveFieldOriented(Supplier<ChassisSpeeds> velocity)
-  // {
-  //   return run(() -> {
-  //     if (Objects.isNull(RobotContainer.drivetotag) || !RobotContainer.drivetotag.isScheduled() ) swerveDrive.driveFieldOriented(velocity.get());
-  //   });
-  // }
 
   /**
    * Drive according to the chassis robot oriented velocity.
@@ -751,7 +753,7 @@ public class SwerveSubsystem extends SubsystemBase
     //m_robotContainer.drivebase.getSwerveDrive().resetOdometry(new Pose2d(m_robotContainer.drivebase.getSwerveDrive().getPose().getTranslation(), Rotation2d.fromDegrees(0)));
       getSwerveDrive().resetOdometry(new Pose2d(getSwerveDrive().getPose().getTranslation(), Rotation2d.fromDegrees(0)));
       //swerveDrive.setGyroOffset(swerveDrive.getGyro().getRawRotation3d());
-    // gyrogyro.setOffset(new Rotation3d(0,0,Math.PI));
+    // gyro.setOffset(new Rotation3d(0,0,Math.PI));
   } else {
       getSwerveDrive().resetOdometry(new Pose2d(getSwerveDrive().getPose().getTranslation(), Rotation2d.fromDegrees(180)));
       //swerveDrive.setGyroOffset(swerveDrive.getGyro().getRawRotation3d());
