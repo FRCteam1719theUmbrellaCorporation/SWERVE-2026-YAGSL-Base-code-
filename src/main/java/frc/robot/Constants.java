@@ -57,7 +57,7 @@ public final class Constants
   }
 
   public static final class LimelightConstants {
-		public static final String LIMELIGHT_NAME = "limelight-back";
+		public static final String LIMELIGHT_NAME = "limelight-front";
     public static final Double MAX_TAG_DIST = 10.0;
     public static final TeamColor TEAM = TeamColor.RED;
     public static final boolean USE_MEGATAG2 = true;
@@ -72,7 +72,7 @@ public final class Constants
     public static final double ROT_REEF_ALIGNMENT_P = 0.058;
 
     public static final double ROT_SETPOINT_REEF_ALIGNMENT = 0;  // Rotation
-    public static final double ROT_TOLERANCE_REEF_ALIGNMENT = 1;
+    public static final double ROT_TOLERANCE_REEF_ALIGNMENT = .5;
     public static final double X_SETPOINT_REEF_ALIGNMENT = -0.34;  // Vertical pose
     public static final double X_TOLERANCE_REEF_ALIGNMENT = 0.02;
     public static final double Y_SETPOINT_REEF_ALIGNMENT = 0.16;  // Horizontal pose

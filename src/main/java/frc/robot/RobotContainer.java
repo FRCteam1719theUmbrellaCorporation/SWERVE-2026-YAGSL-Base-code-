@@ -24,6 +24,7 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.Constants.OperatorConstants;
+import frc.robot.commands.swervedrive.drivebase.AimAtTag;
 import frc.robot.subsystems.swervedrive.SwerveSubsystem;
 import frc.robot.subsystems.LimelightHandler;
 import java.io.File;
@@ -134,7 +135,9 @@ public class RobotContainer
         drivebase.setMaxSpeed(1))
     );
 
-      driverXbox.y().onTrue(LLHandler.printAngles());
+      driverXbox.b().onTrue(new AimAtTag(drivebase, LLHandler, driverXbox, 15));
+      // driverXbox.y().onTrue(LLHandler.printAngles());
+      // driverXbox.b().onTrue(LLHandler.printAngles());
   }
   /**
    * Use this to pass the autonomous command to the main {@link Robot} class.
