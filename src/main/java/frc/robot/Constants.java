@@ -53,6 +53,7 @@ public final class Constants
     public static final double EPISLON = 1.e-16;
 
     public static final double SlowDriveFactor = 0.25f; 
+    public static final double NormalDriveFactor = 1f; 
   }
 
   public static final class LimelightConstants {
@@ -66,9 +67,9 @@ public final class Constants
       RED,
       BLUE,
     }
-
-    public static final double X_REEF_ALIGNMENT_P = 1; // 3.3;
-    public static final double Y_REEF_ALIGNMENT_P = 1; // 3.3;
+    //these two P values need to be tuned
+    public static final double X_REEF_ALIGNMENT_P = 2; // 3.3;
+    public static final double Y_REEF_ALIGNMENT_P = 2; // 3.3;
     public static final double ROT_REEF_ALIGNMENT_P = 0.058;
 
     public static final double PositionScalar = 3.0;
@@ -83,6 +84,6 @@ public final class Constants
     public static final double DONT_SEE_TAG_WAIT_TIME = 1;
 	  public static final double POSE_VALIDATION_TIME = 0.3;
 
-    public static final double DesiredRadius = 1.0;
+    public static final double DesiredRadius = 2.0;
 	}
 }

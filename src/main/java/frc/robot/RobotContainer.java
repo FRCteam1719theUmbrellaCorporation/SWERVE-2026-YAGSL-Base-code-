@@ -116,32 +116,21 @@ public class RobotContainer
     driverXbox.b().onTrue(new SequentialCommandGroup(
       new InstantCommand(()-> {
       drivebase.centerModulesCommand();}),
-      
       new AlignToReefTagRelative(true, drivebase).withTimeout(3)
       ));
     driverXbox.y().onTrue(
       new SequentialCommandGroup(
       new InstantCommand(()-> {
       drivebase.centerModulesCommand();}),
-      
-      new Movetotag(true, drivebase).withTimeout(3)
-      )
-      //new InstantCommand(()->{
-      //Movetotag move = new Movetotag(false, drivebase);
-     // move.Computefinalstaticpose();})
-      );
+      new Movetotag(true, drivebase).withTimeout(3)));
 
 
-    //driverXbox.x().onTrue(new AlignToReefTagRelative(true, drivebase).withTimeout(3));
-    driverXbox.rightTrigger().onTrue(new InstantCommand(()->{
+    //this command is meant to slow down the max speed but when the releasing the rotation is still not back at its max speed
+    driverXbox.rightTrigger().whileTrue(new InstantCommand(()->{
         drivebase.setMaxSpeed(OperatorConstants.SlowDriveFactor);
-        System.out.println("ran ts");
     })).onFalse(new InstantCommand(()->{
-      System.out.println("ran ts");
-      drivebase.setMaxSpeed(OperatorConstants.SlowDriveFactor*10);
-      drivebase.setMaxSpeed(1);
-    }
-    ));
+     drivebase.setMaxSpeed(1);
+    }));
     
     // Command driveFieldOrientedDirectAngle = drivebase.driveCommand(
     //     () -> MathUtil.applyDeadband(driverXbox.getLeftY(), OperatorConstants.LEFT_Y_DEADBAND),
