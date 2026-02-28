@@ -16,6 +16,7 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.Constants.OperatorConstants;
 import frc.robot.commands.AlignToReefTagRelative;
+import frc.robot.commands.Movetotag;
 import frc.robot.subsystems.swervedrive.SwerveSubsystem;
 import frc.robot.subsystems.LimelightHandler;
 import java.io.File;
@@ -118,6 +119,17 @@ public class RobotContainer
       
       new AlignToReefTagRelative(true, drivebase).withTimeout(3)
       ));
+    driverXbox.y().onTrue(
+      new SequentialCommandGroup(
+      new InstantCommand(()-> {
+      drivebase.centerModulesCommand();}),
+      
+      new Movetotag(true, drivebase).withTimeout(3)
+      )
+      //new InstantCommand(()->{
+      //Movetotag move = new Movetotag(false, drivebase);
+     // move.Computefinalstaticpose();})
+      );
 
 
     //driverXbox.x().onTrue(new AlignToReefTagRelative(true, drivebase).withTimeout(3));
@@ -134,7 +146,7 @@ public class RobotContainer
     // Command driveFieldOrientedDirectAngle = drivebase.driveCommand(
     //     () -> MathUtil.applyDeadband(driverXbox.getLeftY(), OperatorConstants.LEFT_Y_DEADBAND),
     //     () -> MathUtil.applyDeadband(driverXbox.getLeftX(), OperatorConstants.RIGHT_X_DEADBAND),
-    //     () -> driverXbox.getRightX(),
+    //     () -> driverXboxgetRightX(),
     //     () -> driverXbox.getRightY());
         
     // drivebase.setDefaultCommand(driveFieldOrientedDirectAngle);
