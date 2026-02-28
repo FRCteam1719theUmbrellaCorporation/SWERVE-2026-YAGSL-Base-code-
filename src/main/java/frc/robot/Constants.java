@@ -67,15 +67,18 @@ public final class Constants
       BLUE,
     }
 
-    public static final double X_REEF_ALIGNMENT_P = 3.3;
-    public static final double Y_REEF_ALIGNMENT_P = 3.3;
+    public static final double X_REEF_ALIGNMENT_P = 1; // 3.3;
+    public static final double Y_REEF_ALIGNMENT_P = 1; // 3.3;
     public static final double ROT_REEF_ALIGNMENT_P = 0.058;
 
-    public static final double ROT_SETPOINT_REEF_ALIGNMENT = 90;  // Rotation
+    public static final double PositionScalar = 1.0;
+    public static final double ROT_SETPOINT_REEF_ALIGNMENT = 0;  // Rotation
     public static final double ROT_TOLERANCE_REEF_ALIGNMENT = 1;
-    public static final double X_SETPOINT_REEF_ALIGNMENT = -1.0;  // Vertical pose
+    //xsetpoint was originally -0.34
+    public static final double X_SETPOINT_REEF_ALIGNMENT = -0.5*PositionScalar;  // Vertical pose
     public static final double X_TOLERANCE_REEF_ALIGNMENT = 0.02;
-    public static final double Y_SETPOINT_REEF_ALIGNMENT = 0.0;  // Horizontal pose
+    //ysetpoint was originally 0.16
+    public static final double Y_SETPOINT_REEF_ALIGNMENT = 0*PositionScalar;  // Horizontal pose
     public static final double Y_TOLERANCE_REEF_ALIGNMENT = 0.02;
     public static final double DONT_SEE_TAG_WAIT_TIME = 1;
 	  public static final double POSE_VALIDATION_TIME = 0.3;

@@ -14,11 +14,11 @@ import frc.robot.subsystems.swervedrive.SwerveSubsystem;
 import frc.robot.Constants.LimelightConstants;
 
 public class AlignToReefTagRelative extends Command {
-  private PIDController xController, yController, rotController;
+  public PIDController xController, yController, rotController;
   private boolean isRightScore;
   private Timer dontSeeTagTimer, stopTimer;
   private SwerveSubsystem drivebase;
-  private double tagID = -1;
+  private double tagID = 15;
 
   public AlignToReefTagRelative(boolean isRightScore, SwerveSubsystem drivebase) {
     xController = new PIDController(LimelightConstants.X_REEF_ALIGNMENT_P, 0.0, 0);  // Vertical movement
@@ -46,7 +46,6 @@ public class AlignToReefTagRelative extends Command {
     yController.setTolerance(LimelightConstants.Y_TOLERANCE_REEF_ALIGNMENT);
     tagID = LimelightHelpers.getFiducialID(LimelightConstants.LIMELIGHT_NAME);
     System.out.println(tagID);
-
   }
 
   @Override
@@ -61,7 +60,6 @@ public class AlignToReefTagRelative extends Command {
       SmartDashboard.putNumber("xspee", xSpeed);
       double ySpeed = -yController.calculate(postions[0]);
       double rotValue = -rotController.calculate(postions[4]);
-
       drivebase.drive(new Translation2d(xSpeed, ySpeed), rotValue, false);
 
       if (!rotController.atSetpoint() ||

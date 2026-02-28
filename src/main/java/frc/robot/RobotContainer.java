@@ -11,6 +11,7 @@ import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
+import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.Constants.OperatorConstants;
@@ -21,6 +22,7 @@ import java.io.File;
 import swervelib.SwerveInputStream;
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
+import com.thethriftybot.wrappers.NetworkTableWrapper;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a "declarative" paradigm, very
@@ -110,18 +112,24 @@ public class RobotContainer
     driverXbox.start().onTrue(new InstantCommand(()-> {
       drivebase.zeroGyro();
     }));
+    driverXbox.b().onTrue(new SequentialCommandGroup(
+      new InstantCommand(()-> {
+      drivebase.centerModulesCommand();}),
+      
+      new AlignToReefTagRelative(true, drivebase).withTimeout(3)
+      ));
 
-    driverXbox.x().onTrue(new AlignToReefTagRelative(true, drivebase).withTimeout(3));
 
-    // driverXbox.rightTrigger().onTrue(new InstantCommand(()->{
-    //     drivebase.setMaxSpeed(OperatorConstants.SlowDriveFactor);
-    //     System.out.println("ran ts");
-    // })).onFalse(new InstantCommand(()->{
-    //   System.out.println("ran ts");
-    //   drivebase.setMaxSpeed(OperatorConstants.SlowDriveFactor*10);
-    //   drivebase.setMaxSpeed(1);
-    // }
-    // ));
+    //driverXbox.x().onTrue(new AlignToReefTagRelative(true, drivebase).withTimeout(3));
+    driverXbox.rightTrigger().onTrue(new InstantCommand(()->{
+        drivebase.setMaxSpeed(OperatorConstants.SlowDriveFactor);
+        System.out.println("ran ts");
+    })).onFalse(new InstantCommand(()->{
+      System.out.println("ran ts");
+      drivebase.setMaxSpeed(OperatorConstants.SlowDriveFactor*10);
+      drivebase.setMaxSpeed(1);
+    }
+    ));
     
     // Command driveFieldOrientedDirectAngle = drivebase.driveCommand(
     //     () -> MathUtil.applyDeadband(driverXbox.getLeftY(), OperatorConstants.LEFT_Y_DEADBAND),
