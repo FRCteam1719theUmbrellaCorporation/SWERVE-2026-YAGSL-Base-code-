@@ -1,4 +1,4 @@
 <factorypath>
-    <factorypathentry kind="EXTJAR" id="C:\Users\Public\wpilib\2026\maven\edu\wpi\first\epilogue\epilogue-processor-java\2026.2.1\epilogue-processor-java-2026.2.1.jar" enabled="true" runInBatchMode="false"/>
-    <factorypathentry kind="EXTJAR" id="C:\Users\Public\wpilib\2026\maven\edu\wpi\first\epilogue\epilogue-runtime-java\2026.2.1\epilogue-runtime-java-2026.2.1.jar" enabled="true" runInBatchMode="false"/>
+    <factorypathentry kind="EXTJAR" id="C:\Users\matth\.gradle\caches\modules-2\files-2.1\edu.wpi.first.epilogue\epilogue-runtime-java\2026.2.1\a1c0143fae961fbf7ee737afe29747d869492b57\epilogue-runtime-java-2026.2.1.jar" enabled="true" runInBatchMode="false"/>
+    <factorypathentry kind="EXTJAR" id="C:\Users\matth\.gradle\caches\modules-2\files-2.1\edu.wpi.first.epilogue\epilogue-processor-java\2026.2.1\e3220063a16c88fed75463db169024df7a0a449e\epilogue-processor-java-2026.2.1.jar" enabled="true" runInBatchMode="false"/>
 </factorypath>
