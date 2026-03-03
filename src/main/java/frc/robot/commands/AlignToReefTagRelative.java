@@ -5,20 +5,22 @@
 package frc.robot.commands;
 
 import edu.wpi.first.math.controller.PIDController;
+import edu.wpi.first.math.*;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.Constants;
 import frc.robot.LimelightHelpers;
 import frc.robot.subsystems.swervedrive.SwerveSubsystem;
 import frc.robot.Constants.LimelightConstants;
 
 public class AlignToReefTagRelative extends Command {
-  private PIDController xController, yController, rotController;
+  public PIDController xController, yController, rotController;
   private boolean isRightScore;
   private Timer dontSeeTagTimer, stopTimer;
   private SwerveSubsystem drivebase;
-  private double tagID = -1;
+  private double tagID = 15;
 
   public AlignToReefTagRelative(boolean isRightScore, SwerveSubsystem drivebase) {
     xController = new PIDController(LimelightConstants.X_REEF_ALIGNMENT_P, 0.0, 0);  // Vertical movement
@@ -44,23 +46,21 @@ public class AlignToReefTagRelative extends Command {
 
     yController.setSetpoint(isRightScore ? LimelightConstants.Y_SETPOINT_REEF_ALIGNMENT : -LimelightConstants.Y_SETPOINT_REEF_ALIGNMENT);
     yController.setTolerance(LimelightConstants.Y_TOLERANCE_REEF_ALIGNMENT);
-
-    tagID = LimelightHelpers.getFiducialID("");
+    tagID = LimelightHelpers.getFiducialID(LimelightConstants.LIMELIGHT_NAME);
+    System.out.println(tagID);
   }
 
   @Override
   public void execute() {
-    if (LimelightHelpers.getTV("") && LimelightHelpers.getFiducialID("") == tagID) {
+    if (LimelightHelpers.getTV(LimelightConstants.LIMELIGHT_NAME) && LimelightHelpers.getFiducialID(LimelightConstants.LIMELIGHT_NAME) == tagID) {
       this.dontSeeTagTimer.reset();
 
-      double[] postions = LimelightHelpers.getBotPose_TargetSpace("");
+      double[] postions = LimelightHelpers.getBotPose_TargetSpace(LimelightConstants.LIMELIGHT_NAME);
       SmartDashboard.putNumber("x", postions[2]);
-
       double xSpeed = xController.calculate(postions[2]);
       SmartDashboard.putNumber("xspee", xSpeed);
       double ySpeed = -yController.calculate(postions[0]);
       double rotValue = -rotController.calculate(postions[4]);
-
       drivebase.drive(new Translation2d(xSpeed, ySpeed), rotValue, false);
 
       if (!rotController.atSetpoint() ||
@@ -75,6 +75,7 @@ public class AlignToReefTagRelative extends Command {
     SmartDashboard.putNumber("poseValidTimer", stopTimer.get());
   }
 
+  
   @Override
   public void end(boolean interrupted) {
     drivebase.drive(new Translation2d(), 0, false);
