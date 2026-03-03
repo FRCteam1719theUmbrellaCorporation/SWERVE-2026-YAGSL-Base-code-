@@ -113,6 +113,7 @@ public class RobotContainer
     driverXbox.start().onTrue(new InstantCommand(()-> {
       drivebase.zeroGyro();
     }));
+
     driverXbox.b().onTrue(new SequentialCommandGroup(
       new InstantCommand(()-> {
       drivebase.centerModulesCommand();}),
@@ -123,24 +124,16 @@ public class RobotContainer
       new InstantCommand(()-> {
       drivebase.centerModulesCommand();}),
       new Movetotag(true, drivebase).withTimeout(3)));
-
-
-    //this command is meant to slow down the max speed but when the releasing the rotation is still not back at its max speed
-    driverXbox.rightTrigger().whileTrue(new InstantCommand(()->{
-        drivebase.setMaxSpeed(OperatorConstants.SlowDriveFactor);
-    })).onFalse(new InstantCommand(()->{
-     drivebase.setMaxSpeed(1);
-    }));
     
-    // Command driveFieldOrientedDirectAngle = drivebase.driveCommand(
-    //     () -> MathUtil.applyDeadband(driverXbox.getLeftY(), OperatorConstants.LEFT_Y_DEADBAND),
-    //     () -> MathUtil.applyDeadband(driverXbox.getLeftX(), OperatorConstants.RIGHT_X_DEADBAND),
-    //     () -> driverXboxgetRightX(),
-    //     () -> driverXbox.getRightY());
-        
-    // drivebase.setDefaultCommand(driveFieldOrientedDirectAngle);
+    // someone make this really pretty at some point please!
+    driverXbox.rightTrigger()
+      .onTrue(new InstantCommand(()->
+        drivebase.setMaxSpeed(OperatorConstants.SlowDriveFactor))
+      ).onFalse(new InstantCommand(()->
+        drivebase.setMaxSpeed(1))
+    );
 
-      // driverXbox.a().onTrue(new InstantCommand(() -> {System.out.println("AHHHHH");}));
+
       driverXbox.y().onTrue(LLHandler.printAngles());
   }
   /**
