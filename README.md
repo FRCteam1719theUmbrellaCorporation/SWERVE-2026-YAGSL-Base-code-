@@ -1,4 +1,16 @@
-# Yet Another Generic Swerve Library (YAGSL) Example project
+# Documentation Links
+
+Links to relevant documentation
+
+## LimeLight - [docs.limelightvision.io](https://docs.limelightvision.io/docs/docs-limelight/getting-started/summary)
+
+## YAGSL - [docs.yagsl.com](https://docs.yagsl.com/)
+
+<br>
+
+# YAGSL ReadMe
+
+## Yet Another Generic Swerve Library (YAGSL) Example project
 
 YAGSL is intended to be an easy implementation of a generic swerve drive that should work for most
 square swerve drives. The project is documented
@@ -10,9 +22,9 @@ be the base of your robot project. YAGSL provides an easy way to generate a Swer
 used in both TimedRobot and Command-Based Robot templates.
 
 
-# Overview
+## Overview
 
-### Installation
+#### Installation
 
 Vendor URL:
 
@@ -26,19 +38,19 @@ https://broncbotz3481.github.io/YAGSL-Lib/yagsl/yagsl.json
 [WIKI](https://github.com/BroncBotz3481/YAGSL/wiki)  
 [Config Generation](https://yet-another-software-suite.github.io/YAGSL-Example/)
 
-# Create an issue if there is any errors you find!
+## Create an issue if there is any errors you find!
 
 We will be actively montoring this and fix any issues when we can!
 
-## Development
+### Development
 
 * Development happens here on `YAGSL-Example`. `YAGSL` and `YAGSL-Lib` are updated on a nightly
   basis.
 
-# Support our developers!
+## Support our developers!
 <a href='https://ko-fi.com/yagsl' target='_blank'><img height='35' style='border:0px;height:46px;' src='https://az743702.vo.msecnd.net/cdn/kofi3.png?v=0' border='0' alt='Buy Me a Robot at ko-fi.com'></a>
 
-### TL;DR Generate and download your configuration [here](https://broncbotz3481.github.io/YAGSL-Example/) and unzip it so that it follows structure below:
+#### TL;DR Generate and download your configuration [here](https://broncbotz3481.github.io/YAGSL-Example/) and unzip it so that it follows structure below:
 
 ```text
 deploy
@@ -54,7 +66,7 @@ deploy
     └── swervedrive.json
 ```
 
-### Then create your SwerveDrive object like this.
+#### Then create your SwerveDrive object like this.
 
 ```java
 import java.io.File;
@@ -67,7 +79,7 @@ import edu.wpi.first.math.util.Units;
 SwerveDrive swerveDrive=new SwerveParser(new File(Filesystem.getDeployDirectory(),"swerve")).createSwerveDrive(Units.feetToMeters(14.5));
 ```
 
-# Migrating Old Configuration Files
+## Migrating Old Configuration Files
 
 1. Delete `wheelDiamter`, `gearRatio`, `encoderPulsePerRotation` from `physicalproperties.json`
 2. Add `optimalVoltage` to `physicalproperties.json`
@@ -88,31 +100,31 @@ double SteeringConversionFactor = SwerveMath.calculateDegreesPerSteeringRotation
 SwerveDrive swerveDrive = new SwerveParser(directory).createSwerveDrive(maximumSpeed, SteeringConversionFactor, DriveConversionFactor);
 ```
 
-### Falcon Support would not have been possible without support from Team 1466 Webb Robotics!
+#### Falcon Support would not have been possible without support from Team 1466 Webb Robotics!
 
-# Configuration Tips
+## Configuration Tips
 
-### My Robot Spins around uncontrollably during autonomous or when attempting to set the heading!
+#### My Robot Spins around uncontrollably during autonomous or when attempting to set the heading!
 
 * Invert the gyro scope.
 * Invert the drive motors for every module. (If front and back become reversed when turning)
 
-### Angle motors are erratic.
+#### Angle motors are erratic.
 
 * Invert the angle motor.
 
-### My robot is heavy.
+#### My robot is heavy.
 
 * Implement momentum velocity limitations in SwerveMath.
 
-### Ensure the IMU is centered on the robot
+#### Ensure the IMU is centered on the robot
 
-# Maintainers
+## Maintainers
 - @thenetworkgrinch
 - @Technologyman00 
 
-# Special Thanks to Team 7900! Trial N' Terror
+## Special Thanks to Team 7900! Trial N' Terror
 Without the debugging and aid of Team 7900 the project could never be as stable or active as it is. 
 
-# YAGSL is based off Swerve Code from Team 95 in 2023
+## YAGSL is based off Swerve Code from Team 95 in 2023
 Thank you to team 95! (Note: Since then YAGSL has turned into the ship of Theseus)
